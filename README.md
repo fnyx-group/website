@@ -34,6 +34,20 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
+## Fonts
+
+The files in /assets/fonts/ are made by scripts/fonts.mjs from the variable Host Grotesk font of google/fonts. They hold one static file per weight, 400, 500, 600 and 700, with Basic Latin, Latin-1 and Latin Extended-A, plus the euro sign. The font has no glyph for the soft hyphen U+00AD and for 13 code points of Latin Extended-A, so these are missing. The check script fails if a page uses a character that the files do not have.
+
+To make the files again, run the commands below from the root of the repository. The script needs Node.js and the subset-font package, which is installed for the run and removed after it.
+
+```
+curl -L -o /tmp/HostGrotesk.ttf 'https://raw.githubusercontent.com/google/fonts/5b5a99da970ec99e2ac88042fbb2b7f225ec55ac/ofl/hostgrotesk/HostGrotesk%5Bwght%5D.ttf'
+echo '74c77b8e850d58dd3d8b22e39111a73bef3450de9fb57018ef99119f2d484f5d  /tmp/HostGrotesk.ttf' | sha256sum -c
+npm install --no-save --no-package-lock subset-font@2.9.0
+node scripts/fonts.mjs /tmp/HostGrotesk.ttf
+rm -rf node_modules
+```
+
 ## Deployment
 
 The site is served by GitHub Pages from the main branch. The custom domain is set in CNAME.

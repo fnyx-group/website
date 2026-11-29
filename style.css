@@ -35,6 +35,120 @@
   src: url("/assets/fonts/host-grotesk-700.woff2") format("woff2");
 }
 
+/*
+ * Fallback faces, used while Host Grotesk loads. Each one is a common system
+ * font, scaled to the widths of Host Grotesk and given its ascent and descent,
+ * so the text takes the same room before and after the swap and the page does
+ * not move. Host Grotesk has the same widths at every weight, so a regular face
+ * serves 400 and 500 and a bold face serves 600 and 700. The values were
+ * measured in Chromium on the text of the site. Arial and Helvetica share their
+ * widths, and Liberation Sans copies the metrics of Arial.
+ */
+
+@font-face {
+  font-family: "Host Grotesk Arial";
+  font-weight: 400 500;
+  src:
+    local("Arial"),
+    local("ArialMT"),
+    local("Helvetica"),
+    local("Liberation Sans"),
+    local("LiberationSans");
+  size-adjust: 103.73%;
+  ascent-override: 98.33%;
+  descent-override: 30.85%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Arial";
+  font-weight: 600 700;
+  src:
+    local("Arial Bold"),
+    local("Arial-BoldMT"),
+    local("Helvetica Bold"),
+    local("Helvetica-Bold"),
+    local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  size-adjust: 96.5%;
+  ascent-override: 105.7%;
+  descent-override: 33.16%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Roboto";
+  font-weight: 400 500;
+  src:
+    local("Roboto"),
+    local("Roboto Regular"),
+    local("Roboto-Regular");
+  size-adjust: 104.81%;
+  ascent-override: 97.32%;
+  descent-override: 30.53%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Roboto";
+  font-weight: 600 700;
+  src:
+    local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 103.07%;
+  ascent-override: 98.96%;
+  descent-override: 31.05%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Noto Sans";
+  font-weight: 400 500;
+  src:
+    local("Noto Sans Regular"),
+    local("NotoSans-Regular");
+  size-adjust: 98.54%;
+  ascent-override: 103.51%;
+  descent-override: 32.47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk Noto Sans";
+  font-weight: 600 700;
+  src:
+    local("Noto Sans Bold"),
+    local("NotoSans-Bold");
+  size-adjust: 92.77%;
+  ascent-override: 109.95%;
+  descent-override: 34.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk DejaVu Sans";
+  font-weight: 400 500;
+  src:
+    local("DejaVu Sans"),
+    local("DejaVuSans");
+  size-adjust: 91.65%;
+  ascent-override: 111.29%;
+  descent-override: 34.91%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Host Grotesk DejaVu Sans";
+  font-weight: 600 700;
+  src:
+    local("DejaVu Sans Bold"),
+    local("DejaVuSans-Bold");
+  size-adjust: 80.94%;
+  ascent-override: 126.03%;
+  descent-override: 39.54%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: dark;
   --bg: #0f0f0e;
@@ -71,7 +185,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Host Grotesk", sans-serif;
+  font-family:
+    "Host Grotesk",
+    "Host Grotesk Arial",
+    "Host Grotesk Roboto",
+    "Host Grotesk Noto Sans",
+    "Host Grotesk DejaVu Sans",
+    sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
   font-weight: 400;

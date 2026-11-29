@@ -7,7 +7,7 @@ exits with status 1, or prints one summary line and exits with status 0.
     python3 scripts/check.py
 
 It checks the head of every page (title, description, canonical, hreflang, og
-and twitter tags), the sitemap, the navigation in both languages, the redirect
+and twitter tags, font preloads), the sitemap, the navigation in both languages, the redirect
 pages, the internal links, the forbidden characters, and that every character
 shown on a page exists in the self-hosted fonts.
 
@@ -28,6 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://fnyx-group.org"
 MAX_LENGTH = 160
 LANGS = {"fr": "fr_FR", "en": "en_US"}
+# The weights of the menu and of the titles, preloaded so the swap from the
+# fallback font happens before the first paint as often as possible.
+PRELOADS = {"/assets/fonts/host-grotesk-500.woff2", "/assets/fonts/host-grotesk-700.woff2"}
 FONTS = sorted((ROOT / "assets" / "fonts").glob("*.woff2"))
 
 # The characters the README forbids, by code point.
@@ -75,6 +78,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.canonical = None
         self.alternates = {}
+        self.preloads = set()
         self.ids = set()
         self.links = []  # (href, region), region is brand, header, footer or main
         self.sources = []
@@ -119,6 +123,10 @@ class Page(HTMLParser):
                 self.canonical = a.get("href")
             elif rel == "alternate" and "hreflang" in a:
                 self.alternates[a["hreflang"]] = a.get("href")
+            elif rel == "preload":
+                if a.get("as") != "font" or a.get("type") != "font/woff2" or "crossorigin" not in a:
+                    error(self.path, f"preload of {a.get('href')} needs as=font, type=font/woff2 and crossorigin")
+                self.preloads.add(a.get("href"))
             if "href" in a:
                 self.sources.append(a["href"])
         if tag in ("header", "footer"):
@@ -386,6 +394,9 @@ def main():
         check_redirect(page)
     if pages["/404.html"].meta.get("robots") != "noindex":
         error("404.html", "no noindex")
+    for page in list(content.values()) + [pages["/404.html"]]:
+        if page.preloads != PRELOADS:
+            error(page.path, f"preloads {sorted(page.preloads)}, expected {sorted(PRELOADS)}")
     check_sitemap(content)
     check_navigation(content, pages)
     check_links(pages)

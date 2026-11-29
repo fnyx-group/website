@@ -22,9 +22,10 @@ Every new page goes through this checklist.
 2. A canonical link to the page itself.
 3. hreflang links for fr, en and x-default. x-default points to the French page.
 4. og and twitter tags, with the same title, description and image as the page.
-5. The page in the header and footer nav, in both languages.
-6. An entry in sitemap.xml.
-7. A character scan, see Writing rules.
+5. The preload links of the fonts 500 and 700, as on the other pages.
+6. The page in the header and footer nav, in both languages.
+7. An entry in sitemap.xml.
+8. A character scan, see Writing rules.
 
 ## Checks
 
@@ -47,6 +48,8 @@ Then open http://localhost:8000.
 ## Fonts
 
 The files in /assets/fonts/ are made by scripts/fonts.mjs from the variable Host Grotesk font of google/fonts. They hold one static file per weight, 400, 500, 600 and 700, with Basic Latin, Latin-1 and Latin Extended-A, plus the euro sign. The font has no glyph for the soft hyphen U+00AD and for 13 code points of Latin Extended-A, so these are missing. The check script fails if a page uses a character that the files do not have.
+
+style.css also declares fallback faces, common system fonts scaled to the widths and heights of Host Grotesk, so the page does not move when the font arrives. Their values come from the font, so they must be measured again if the font changes.
 
 To make the files again, run the commands below from the root of the repository. The script needs Node.js and the subset-font package, which is installed for the run and removed after it.
 

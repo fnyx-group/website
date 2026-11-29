@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/fnoise/"/>
   </url>
   <url>
+    <loc>https://fnyx-group.org/ftower/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/ftower/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/ftower/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/ftower/"/>
+  </url>
+  <url>
+    <loc>https://fnyx-group.org/en/ftower/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/ftower/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/ftower/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/ftower/"/>
+  </url>
+  <url>
     <loc>https://fnyx-group.org/confidentialite/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/confidentialite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/privacy/"/>

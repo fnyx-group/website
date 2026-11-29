@@ -26,6 +26,16 @@ Every new page goes through this checklist.
 6. An entry in sitemap.xml.
 7. A character scan, see Writing rules.
 
+## Checks
+
+scripts/check.py checks most of the list above, and more. It checks the title, description, canonical, hreflang, og and twitter tags of each page, the sitemap, the header and footer links in both languages, the redirect pages, the internal links and anchors, the forbidden characters, and that every character shown on a page exists in the fonts. It prints nothing but one summary line when the site is clean.
+
+```
+python3 scripts/check.py
+```
+
+It reads the fonts with fontTools when it is installed, for example with `pip install fonttools brotli`, and with fc-query from fontconfig otherwise. A GitHub Action runs it on every push and pull request, see .github/workflows/check.yml.
+
 ## Running locally
 
 ```

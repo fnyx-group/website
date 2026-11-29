@@ -35,7 +35,7 @@ scripts/check.py checks most of the list above, and more. It checks the title, d
 python3 scripts/check.py
 ```
 
-It reads the fonts with fontTools when it is installed, and with fc-query from fontconfig otherwise. A GitHub Action runs it on every push and pull request, see .github/workflows/check.yml. The Action installs fontTools and brotli from scripts/requirements.txt, at fixed versions checked against their hashes, and Dependabot proposes the updates once a week. To install the same versions locally, run the command below.
+It reads the fonts with fontTools when it is installed, and with fc-query from fontconfig otherwise. A GitHub Action runs it on every push and pull request, see .github/workflows/check.yml. The Action installs fontTools and brotli from scripts/requirements.txt, at fixed versions checked against their hashes, and Dependabot proposes the updates once a week, for these packages and for the actions of the workflow. To install the same versions locally, run the command below.
 
 ```
 pip install --require-hashes --only-binary :all: -r scripts/requirements.txt

@@ -65,11 +65,11 @@
 
   <h2>The filter on Android</h2>
   <p>Version 0.2 of flust will offer a filter on Android that blocks pornographic sites, including sites that use AI. It is not out yet. It will only turn on if you accept it, and you will be able to turn it off in the app.</p>
-  <p>The filter will create a local VPN on your phone. It will carry only DNS requests and traffic sent directly to the major public DNS resolvers, which it will block so the filter cannot be bypassed. The rest of your traffic will not go through flust.</p>
+  <p>The filter will create a local VPN on your phone. It will carry only DNS requests and traffic sent directly to the major public DNS resolvers. That traffic to the public resolvers will be blocked, so the filter cannot be bypassed. The rest of your traffic will not go through flust.</p>
   <p>Each DNS request will be checked on your phone against the block lists, which will be built into the app and never downloaded. Blocked sites will not be resolved. Other requests will be sent encrypted (DNS over TLS) to a public resolver, which will receive the name of the site requested and your phone's IP address. flust will not log any request, blocked or allowed.</p>
   <p>The resolvers will be used in this order. If one does not answer or refuses the request, the next one will take over.</p>
   <ul>
-    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/">Quad9</a>, a foundation based in Switzerland, which does not log IP addresses. Quad9 has announced it will no longer serve users in France from 24 November 2026.</li>
+    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/">Quad9</a>, a foundation based in Switzerland, which does not log IP addresses. Since 24 November 2026, Quad9 no longer serves users in France. For them, the filter will automatically move on to the next resolver.</li>
     <li><a href="https://dns.sb/privacy/">DNS.SB</a>, run by xTom GmbH in Germany, which says it logs no requests and passes no part of your phone's IP address on to other DNS servers. It does not block malware.</li>
     <li><a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>, in the United States, which keeps only part of the IP address in its logs and deletes them within 25 hours. It also keeps overall statistics with no time limit, and full addresses for a very small sample of traffic.</li>
   </ul>

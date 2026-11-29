@@ -65,11 +65,11 @@
 
   <h2>Le filtre sur Android</h2>
   <p>La version 0.2 de flust proposera sur Android un filtre qui bloque les sites pornographiques, y compris ceux qui utilisent l'IA. Il n'est pas encore sorti. Il ne s'activera que si tu l'acceptes, et tu pourras le désactiver dans l'application.</p>
-  <p>Le filtre créera sur ton téléphone un VPN local. Il ne transportera que les requêtes DNS et le trafic envoyé directement aux grands résolveurs DNS publics, qu'il bloquera pour empêcher de contourner le filtre. Le reste de ton trafic ne passera pas par flust.</p>
+  <p>Le filtre créera sur ton téléphone un VPN local. Il ne transportera que les requêtes DNS et le trafic envoyé directement aux grands résolveurs DNS publics. Ce trafic vers les résolveurs publics sera bloqué, pour empêcher de contourner le filtre. Le reste de ton trafic ne passera pas par flust.</p>
   <p>Chaque requête DNS sera comparée sur ton téléphone aux listes de blocage, qui seront incluses dans l'application et jamais téléchargées. Les sites bloqués ne seront pas résolus. Les autres requêtes seront envoyées chiffrées (DNS over TLS) à un résolveur public, qui recevra le nom du site demandé et l'adresse IP de ton téléphone. flust n'enregistrera aucune requête, ni bloquée ni autorisée.</p>
   <p>Les résolveurs seront utilisés dans cet ordre. Si l'un d'eux ne répond pas ou refuse la requête, le suivant prendra le relais.</p>
   <ul>
-    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/" hreflang="en">Quad9</a>, une fondation basée en Suisse, qui n'enregistre pas les adresses IP. Quad9 a annoncé ne plus servir les utilisateurs situés en France à partir du 24 novembre 2026.</li>
+    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/" hreflang="en">Quad9</a>, une fondation basée en Suisse, qui n'enregistre pas les adresses IP. Depuis le 24 novembre 2026, Quad9 ne sert plus les utilisateurs situés en France. Pour eux, le filtre passera automatiquement au résolveur suivant.</li>
     <li><a href="https://dns.sb/privacy/" hreflang="en">DNS.SB</a>, exploité par xTom GmbH en Allemagne, qui dit n'enregistrer aucune requête et ne transmettre aucune partie de l'adresse IP de ton téléphone aux autres serveurs DNS. Il ne bloque pas les logiciels malveillants.</li>
     <li><a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" hreflang="en">Cloudflare</a>, aux États-Unis, qui ne garde dans ses journaux qu'une partie de l'adresse IP et les supprime sous 25 heures. Il conserve aussi des statistiques globales sans limite de durée et l'adresse complète sur un très petit échantillon du trafic.</li>
   </ul>

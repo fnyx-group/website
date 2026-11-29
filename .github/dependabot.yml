@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The packages of scripts/check.py, pinned with their hashes in scripts/requirements.txt.
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      pip:
+        applies-to: version-updates
+        patterns: ['*']
+      pip-security:
+        applies-to: security-updates
+        patterns: ['*']

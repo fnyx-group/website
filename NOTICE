@@ -1,3 +1,8 @@
 fnyx-group website
 Copyright 2026 fnyx-group, association loi 1901 (RNA W751287070)
 Licensed under the Mozilla Public License 2.0. See LICENSE.
+
+This website includes the Host Grotesk font, in /assets/fonts/.
+Copyright 2023 The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk)
+Licensed under the SIL Open Font License, Version 1.1. See assets/fonts/OFL.txt.
+The files are a subset of the original font, with one static file per weight.

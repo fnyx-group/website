@@ -12,6 +12,7 @@ The site is static HTML with one style.css. There is no build step and no JavaSc
 - English pages are under /en/, for example /en/flust/ and /en/legal/.
 - Old URLs such as /fr/, /fr/flust/, /fr/fnoise/, /legal/ and /privacy/ are small redirect pages that point to the current ones.
 - Images and logos are in /assets/.
+- The font, Host Grotesk, is self-hosted in /assets/fonts/ with its license. The site loads nothing from other domains.
 
 ## Adding a page
 

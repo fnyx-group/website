@@ -33,20 +33,57 @@
 <meta name="twitter:description" content="Free and open source apps, with no account, no ads and no tracking. Your data stays encrypted on your phone. By the fnyx-group non-profit.">
 <meta name="twitter:image" content="https://fnyx-group.org/assets/fnyx-group_partage_1200x630.png">
 <meta name="twitter:image:alt" content="fnyx-group logo">
+<link rel="preload" href="/assets/fonts/host-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/host-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": "https://fnyx-group.org/#organization",
+  "name": "fnyx-group",
+  "legalName": "FNYX-GROUP",
+  "url": "https://fnyx-group.org/",
+  "logo": "https://fnyx-group.org/assets/fnyx-group_icone_192px.png",
+  "email": "contact@fnyx-group.org",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "173 rue de Courcelles",
+    "postalCode": "75017",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "RNA",
+      "value": "W751287070"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "SIREN",
+      "value": "133310813"
+    }
+  ],
+  "iso6523Code": "0002:133310813",
+  "sameAs": [
+    "https://github.com/fnyx-group"
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/en/"><img src="/assets/fnyx-group_logo_blanc.svg" alt="fnyx-group, home" width="84" height="42"></a>
+    <a class="lang" href="/" hreflang="fr" lang="fr">français</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/en/fnoise/">fnoise</a></li>
         <li><a href="/en/flust/">flust</a></li>
+        <li><a href="/en/fnoise/">fnoise</a></li>
+        <li><a href="/en/ftower/">ftower</a></li>
         <li><a href="/en/association/">association</a></li>
-        <li><a href="https://github.com/fnyx-group">source code</a></li>
-        <li class="lang"><a href="/" hreflang="fr" lang="fr">français</a></li>
       </ul>
     </nav>
   </div>
@@ -60,6 +97,21 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="flust">
+    <div class="wrap">
+      <div class="app-mark">
+        <svg class="mark mark-flust" viewBox="23 10 54 82" width="54" height="82" aria-hidden="true" focusable="false"><path d="M63 10H23A40 40 0 0 1 63 50Z"/><rect x="49" y="30" width="14" height="62"/><rect x="35" y="52" width="42" height="12"/></svg>
+        <p class="status">In development, for iPhone and Android.</p>
+      </div>
+      <div class="app-body">
+        <h2 id="flust">flust</h2>
+        <p class="lede">An app to quit porn, including AI-generated porn.</p>
+        <p>A day counter, a screen for hard moments and a journal. On Android, a filter that blocks porn sites will come with version 0.2. Everything stays encrypted on your phone, with no account.</p>
+        <p class="action"><a href="/en/flust/">Discover flust</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="fnoise">
     <div class="wrap">
       <div class="app-mark">
@@ -69,23 +121,8 @@
       <div class="app-body">
         <h2 id="fnoise">fnoise</h2>
         <p class="lede">An app to quiet the noise in your head, and the noise of your phone.</p>
-        <p>Empty what keeps going round in circles, meet your thoughts every day at a set time, cut off when it overflows, then calm your phone down. Everything stays encrypted on your phone, with no account.</p>
+        <p>Write down whatever keeps going round in your head, come back to your thoughts at a set time each day, switch off when it all gets too much, then calm your phone down. Everything stays encrypted on your phone, with no account.</p>
         <p class="action"><a href="/en/fnoise/">Discover fnoise</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="flust">
-    <div class="wrap">
-      <div class="app-mark">
-        <svg class="mark mark-flust" viewBox="23 10 54 82" width="54" height="82" aria-hidden="true" focusable="false"><path d="M63 10H23A40 40 0 0 1 63 50Z"/><rect x="49" y="30" width="14" height="62"/><rect x="35" y="52" width="42" height="12"/></svg>
-        <p class="status">In development, for iPhone and Android.</p>
-      </div>
-      <div class="app-body">
-        <h2 id="flust">flust</h2>
-        <p class="lede">An app to quit pornography, including AI-generated pornography.</p>
-        <p>A day counter, a screen for hard moments, a journal, and on Android a filter that blocks sites. Everything stays encrypted on your phone, with no account.</p>
-        <p class="action"><a href="/en/flust/">Discover flust</a></p>
       </div>
     </div>
   </section>
@@ -94,12 +131,13 @@
     <div class="wrap">
       <div class="app-mark">
         <svg class="mark mark-ftower" viewBox="23 10 54 82" width="54" height="82" aria-hidden="true" focusable="false"><path d="M63 10H23A40 40 0 0 1 63 50Z"/><rect x="49" y="30" width="14" height="62"/><rect x="35" y="52" width="42" height="12"/></svg>
-        <p class="status">In research, for iPhone and Android.</p>
+        <p class="status">At the research stage, for iPhone and Android.</p>
       </div>
       <div class="app-body">
         <h2 id="ftower">ftower</h2>
         <p class="lede">An encrypted messenger that works without cell towers, mobile network or Internet.</p>
-        <p>Phones talk to each other directly, over Bluetooth and Wi-Fi, and pass messages along from one to the next. The encryption is designed to withstand quantum computers. It is still a research project, not an app you can install.</p>
+        <p>Phones talk to each other directly, over Bluetooth and Wi-Fi, and pass messages along from one to the next. The encryption will rely on post-quantum algorithms. It is still a research project, not an app you can install.</p>
+        <p class="action"><a href="/en/ftower/">Discover ftower</a></p>
       </div>
     </div>
   </section>

@@ -33,20 +33,57 @@
 <meta name="twitter:description" content="Des applis gratuites et open source, sans compte, sans pub, sans pistage. Tes données restent chiffrées sur ton téléphone. Par l'association fnyx-group.">
 <meta name="twitter:image" content="https://fnyx-group.org/assets/fnyx-group_partage_1200x630.png">
 <meta name="twitter:image:alt" content="logo de fnyx-group">
+<link rel="preload" href="/assets/fonts/host-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/host-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": "https://fnyx-group.org/#organization",
+  "name": "fnyx-group",
+  "legalName": "FNYX-GROUP",
+  "url": "https://fnyx-group.org/",
+  "logo": "https://fnyx-group.org/assets/fnyx-group_icone_192px.png",
+  "email": "contact@fnyx-group.org",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "173 rue de Courcelles",
+    "postalCode": "75017",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "RNA",
+      "value": "W751287070"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "SIREN",
+      "value": "133310813"
+    }
+  ],
+  "iso6523Code": "0002:133310813",
+  "sameAs": [
+    "https://github.com/fnyx-group"
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/fnyx-group_logo_blanc.svg" alt="fnyx-group, accueil" width="84" height="42"></a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">english</a>
     <nav aria-label="Navigation principale">
       <ul>
-        <li><a href="/fnoise/">fnoise</a></li>
         <li><a href="/flust/">flust</a></li>
+        <li><a href="/fnoise/">fnoise</a></li>
+        <li><a href="/ftower/">ftower</a></li>
         <li><a href="/association/">association</a></li>
-        <li><a href="https://github.com/fnyx-group" hreflang="en">code source</a></li>
-        <li class="lang"><a href="/en/" hreflang="en" lang="en">english</a></li>
       </ul>
     </nav>
   </div>
@@ -57,6 +94,21 @@
     <div class="hero-text">
       <h1 id="title">Ton téléphone<br>t'appartient.</h1>
       <p>fnyx-group est une association qui conçoit des logiciels libres et gratuits. Pas de compte, pas de publicité, pas de pistage. Tes données restent chez toi.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="flust">
+    <div class="wrap">
+      <div class="app-mark">
+        <svg class="mark mark-flust" viewBox="23 10 54 82" width="54" height="82" aria-hidden="true" focusable="false"><path d="M63 10H23A40 40 0 0 1 63 50Z"/><rect x="49" y="30" width="14" height="62"/><rect x="35" y="52" width="42" height="12"/></svg>
+        <p class="status">En développement, pour iPhone et Android.</p>
+      </div>
+      <div class="app-body">
+        <h2 id="flust">flust</h2>
+        <p class="lede">Une application pour décrocher du porno, y compris celui généré par IA.</p>
+        <p>Un compteur de jours, un écran pour les moments difficiles et un journal. Sur Android, un filtre qui bloque les sites porno arrivera avec la version 0.2. Tout reste chiffré sur ton téléphone, sans compte.</p>
+        <p class="action"><a href="/flust/">Découvrir flust</a></p>
+      </div>
     </div>
   </section>
 
@@ -75,21 +127,6 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="flust">
-    <div class="wrap">
-      <div class="app-mark">
-        <svg class="mark mark-flust" viewBox="23 10 54 82" width="54" height="82" aria-hidden="true" focusable="false"><path d="M63 10H23A40 40 0 0 1 63 50Z"/><rect x="49" y="30" width="14" height="62"/><rect x="35" y="52" width="42" height="12"/></svg>
-        <p class="status">En développement, pour iPhone et Android.</p>
-      </div>
-      <div class="app-body">
-        <h2 id="flust">flust</h2>
-        <p class="lede">Une application pour arrêter la pornographie, y compris celle générée par IA.</p>
-        <p>Un compteur de jours, un écran pour les moments difficiles, un journal, et sur Android un filtre qui bloque les sites. Tout reste chiffré sur ton téléphone, sans compte.</p>
-        <p class="action"><a href="/flust/">Découvrir flust</a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="section" aria-labelledby="ftower">
     <div class="wrap">
       <div class="app-mark">
@@ -99,7 +136,8 @@
       <div class="app-body">
         <h2 id="ftower">ftower</h2>
         <p class="lede">Une messagerie chiffrée qui marche sans antenne, sans réseau mobile et sans Internet.</p>
-        <p>Les téléphones se parlent directement, en Bluetooth et en Wi-Fi, et se passent les messages de proche en proche. Le chiffrement est conçu pour résister aux ordinateurs quantiques. C'est encore un projet de recherche, pas une application à installer.</p>
+        <p>Les téléphones se parlent directement, en Bluetooth et en Wi-Fi, et se passent les messages de proche en proche. Le chiffrement reposera sur des algorithmes post-quantiques. C'est encore un projet de recherche, pas une application à installer.</p>
+        <p class="action"><a href="/ftower/">Découvrir ftower</a></p>
       </div>
     </div>
   </section>

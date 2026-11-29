@@ -33,6 +33,8 @@
 <meta name="twitter:description" content="Comment l'application flust et le site fnyx-group.org traitent les données. L'application n'en collecte aucune et le site ne dépose aucun cookie.">
 <meta name="twitter:image" content="https://fnyx-group.org/assets/fnyx-group_partage_1200x630.png">
 <meta name="twitter:image:alt" content="logo de fnyx-group">
+<link rel="preload" href="/assets/fonts/host-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/host-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -40,13 +42,13 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/fnyx-group_logo_blanc.svg" alt="fnyx-group, accueil" width="84" height="42"></a>
+    <a class="lang" href="/en/privacy/" hreflang="en" lang="en">english</a>
     <nav aria-label="Navigation principale">
       <ul>
-        <li><a href="/fnoise/">fnoise</a></li>
         <li><a href="/flust/">flust</a></li>
+        <li><a href="/fnoise/">fnoise</a></li>
+        <li><a href="/ftower/">ftower</a></li>
         <li><a href="/association/">association</a></li>
-        <li><a href="https://github.com/fnyx-group" hreflang="en">code source</a></li>
-        <li class="lang"><a href="/en/privacy/" hreflang="en" lang="en">english</a></li>
       </ul>
     </nav>
   </div>
@@ -64,16 +66,16 @@
   <p>Comme rien de cela ne quitte ton téléphone, nous ne pouvons ni voir, ni récupérer, ni supprimer tes données.</p>
 
   <h2>Le filtre sur Android</h2>
-  <p>Sur Android, flust propose un filtre qui bloque les sites pornographiques, y compris ceux qui utilisent l'IA. Il ne s'active que si tu l'acceptes, et tu peux le désactiver dans l'application.</p>
-  <p>Le filtre crée sur ton téléphone un VPN local. Il ne transporte que les requêtes DNS et le trafic envoyé directement aux grands résolveurs DNS publics, qu'il bloque pour empêcher de contourner le filtre. Le reste de ton trafic ne passe pas par flust.</p>
-  <p>Chaque requête DNS est comparée sur ton téléphone aux listes de blocage, qui sont incluses dans l'application et ne sont jamais téléchargées. Les sites bloqués ne sont pas résolus. Les autres requêtes sont envoyées chiffrées (DNS over TLS) à un résolveur public, qui reçoit le nom du site demandé et l'adresse IP de ton téléphone. flust n'enregistre aucune requête, ni bloquée ni autorisée.</p>
-  <p>Les résolveurs sont utilisés dans cet ordre. Si l'un d'eux ne répond pas ou refuse la requête, le suivant prend le relais.</p>
+  <p>La version 0.2 de flust proposera sur Android un filtre qui bloque les sites pornographiques, y compris ceux qui utilisent l'IA. Il n'est pas encore sorti. Il ne s'activera que si tu l'acceptes, et tu pourras le désactiver dans l'application.</p>
+  <p>Le filtre créera sur ton téléphone un VPN local. Il ne transportera que les requêtes DNS et le trafic envoyé directement aux grands résolveurs DNS publics. Ce trafic vers les résolveurs publics sera bloqué, pour empêcher de contourner le filtre. Le reste de ton trafic ne passera pas par flust.</p>
+  <p>Chaque requête DNS sera comparée sur ton téléphone aux listes de blocage, qui seront incluses dans l'application et jamais téléchargées. Les sites bloqués ne seront pas résolus. Les autres requêtes seront envoyées chiffrées (DNS over TLS) à un résolveur public, qui recevra le nom du site demandé et l'adresse IP de ton téléphone. flust n'enregistrera aucune requête, ni bloquée ni autorisée.</p>
+  <p>Les résolveurs seront utilisés dans cet ordre. Si l'un d'eux ne répond pas ou refuse la requête, le suivant prendra le relais.</p>
   <ul>
-    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/" hreflang="en">Quad9</a>, une fondation basée en Suisse, qui n'enregistre pas les adresses IP. Quad9 a annoncé ne plus servir les utilisateurs situés en France à partir du 24 novembre 2026.</li>
+    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/" hreflang="en">Quad9</a>, une fondation basée en Suisse, qui n'enregistre pas les adresses IP. Depuis le 24 novembre 2026, Quad9 ne sert plus les utilisateurs situés en France. Pour eux, le filtre passera automatiquement au résolveur suivant.</li>
     <li><a href="https://dns.sb/privacy/" hreflang="en">DNS.SB</a>, exploité par xTom GmbH en Allemagne, qui dit n'enregistrer aucune requête et ne transmettre aucune partie de l'adresse IP de ton téléphone aux autres serveurs DNS. Il ne bloque pas les logiciels malveillants.</li>
     <li><a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" hreflang="en">Cloudflare</a>, aux États-Unis, qui ne garde dans ses journaux qu'une partie de l'adresse IP et les supprime sous 25 heures. Il conserve aussi des statistiques globales sans limite de durée et l'adresse complète sur un très petit échantillon du trafic.</li>
   </ul>
-  <p>Ces services traitent les requêtes sous leur propre responsabilité, et le détail figure dans leur politique de confidentialité. Nous n'avons pas accès à leurs données. Pour vérifier que chaque résolveur fonctionne, le filtre envoie aussi des requêtes techniques sur les serveurs racines du DNS, qui ne disent rien de ta navigation.</p>
+  <p>Ces services traiteront les requêtes sous leur propre responsabilité, et le détail figure dans leur politique de confidentialité. Nous n'aurons pas accès à leurs données. Pour vérifier que chaque résolveur fonctionne, le filtre enverra aussi des requêtes techniques sur les serveurs racines du DNS, qui ne disent rien de ta navigation.</p>
 
   <h2>Ce site</h2>
   <p>fnyx-group.org ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne charge rien depuis d'autres serveurs. Il est hébergé par GitHub Pages. Lors de ta visite, GitHub peut enregistrer des données techniques comme ton adresse IP pour faire fonctionner et protéger le service (voir la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">déclaration générale de confidentialité de GitHub</a>). Nous n'avons pas accès à ces données.</p>
@@ -82,7 +84,7 @@
   <p>Les e-mails envoyés à <a href="mailto:contact@fnyx-group.org">contact@fnyx-group.org</a> et à <a href="mailto:security@fnyx-group.org">security@fnyx-group.org</a> sont reçus par la messagerie de Proton AG, en Suisse (voir la <a href="https://proton.me/legal/privacy" hreflang="en">politique de confidentialité de Proton</a>). Nous les utilisons seulement pour te répondre et assurer le suivi, ce qui relève de notre intérêt légitime à répondre aux personnes qui nous écrivent. Ils sont supprimés une fois l'échange terminé, et au plus tard un an après le dernier message.</p>
 
   <h2>Hors de l'Union européenne</h2>
-  <p>GitHub est situé aux États-Unis. Les transferts vers GitHub sont encadrés par les garanties prévues par le RGPD, décrites dans la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">déclaration générale de confidentialité de GitHub</a>. Si tu utilises le filtre sur Android, tes requêtes DNS peuvent aussi être traitées par Quad9 en Suisse et par Cloudflare aux États-Unis, selon leurs propres garanties. DNS.SB a des serveurs dans plusieurs pays du monde, et chaque requête est traitée par le serveur le plus proche, qui peut se trouver hors de l'Union européenne. DNS.SB indique qu'il n'enregistre pas les requêtes, et qu'aucune donnée personnelle n'est donc transférée ni conservée à l'international. Proton est situé en Suisse, un pays reconnu par la Commission européenne comme offrant un niveau de protection adéquat.</p>
+  <p>GitHub est situé aux États-Unis. Les transferts vers GitHub sont encadrés par les garanties prévues par le RGPD, décrites dans la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">déclaration générale de confidentialité de GitHub</a>. Quand le filtre sera disponible sur Android, si tu l'utilises, tes requêtes DNS pourront aussi être traitées par Quad9 en Suisse et par Cloudflare aux États-Unis, selon leurs propres garanties. DNS.SB a des serveurs dans plusieurs pays du monde, et chaque requête sera traitée par le serveur le plus proche, qui peut se trouver hors de l'Union européenne. DNS.SB indique qu'il n'enregistre pas les requêtes, et qu'aucune donnée personnelle n'est donc transférée ni conservée à l'international. Proton est situé en Suisse, un pays reconnu par la Commission européenne comme offrant un niveau de protection adéquat.</p>
 
   <h2>Tes droits</h2>
   <p>Tu peux demander l'accès à tes données, leur rectification ou leur effacement, t'opposer à leur traitement ou en demander la limitation en écrivant à <a href="mailto:contact@fnyx-group.org">contact@fnyx-group.org</a>. Comme l'application ne nous transmet rien, ces droits concernent surtout les e-mails que tu nous as envoyés. Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr">CNIL</a>.</p>

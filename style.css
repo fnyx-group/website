@@ -133,10 +133,35 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
+  gap: 16px 24px;
   padding-top: 22px;
   padding-bottom: 22px;
+}
+
+/*
+ * On small screens the language link sits on the right of the logo, and the
+ * menu takes the row below. From 720px the menu and then the language link
+ * share the row of the logo, on the right.
+ */
+.site-header .lang {
+  margin-left: auto;
+}
+
+.site-header nav {
+  flex-basis: 100%;
+}
+
+@media (min-width: 720px) {
+  .site-header nav {
+    flex-basis: auto;
+    margin-left: auto;
+    order: 1;
+  }
+
+  .site-header .lang {
+    margin-left: 0;
+    order: 2;
+  }
 }
 
 .brand {
@@ -160,25 +185,40 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 24px;
+  gap: 12px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The rows of a wrapped menu are spaced by the gap, not by the margin of li. */
+.site-header li + li,
+.site-footer li + li {
+  margin-top: 0;
+}
+
+@media (max-width: 719px) {
+  .site-header ul {
+    column-gap: 16px;
+  }
+}
+
 .site-header nav,
+.site-header .lang,
 .site-footer {
   font-size: 0.9375rem;
   font-weight: 500;
 }
 
 .site-header nav a,
+.site-header .lang,
 .site-footer a {
   text-decoration-line: none;
 }
 
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"],
+.site-header .lang:hover,
 .site-footer a:hover,
 .site-footer a[aria-current="page"] {
   text-decoration-line: underline;
@@ -188,11 +228,11 @@ a:focus-visible {
   color: var(--text);
 }
 
-.site-header nav .lang a {
+.site-header .lang {
   color: var(--quiet);
 }
 
-.site-header nav .lang a:hover {
+.site-header .lang:hover {
   color: var(--text);
 }
 

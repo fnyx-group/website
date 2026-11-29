@@ -28,6 +28,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://fnyx-group.org"
+# The source code is linked from the footer of every page, not from the header.
+GITHUB = "https://github.com/fnyx-group"
 MAX_LENGTH = 160
 LANGS = {"fr": "fr_FR", "en": "en_US"}
 # The weights of the menu and of the titles, preloaded so the swap from the
@@ -293,13 +295,17 @@ def check_sitemap(content):
 
 
 def check_navigation(content, pages):
-    """Every page is reachable from the header or the footer of every page of its language."""
+    """Every page is reachable from the header or the footer of every page of its
+    language, and the footer links to the source code."""
     shells = list(content.values()) + [pages["/404.html"]]
     for page in shells:
         nav = {href for href, region in page.links if region in ("brand", "header", "footer")}
         for other in content.values():
             if other.lang == page.lang and other.url not in nav:
                 error(page.path, f"the header and footer do not link to {other.url}")
+        footer = {href for href, region in page.links if region == "footer"}
+        if GITHUB not in footer:
+            error(page.path, f"the footer does not link to {GITHUB}")
         alternate = page.alternates.get("en" if page.lang == "fr" else "fr")
         header = {href for href, region in page.links if region == "header"}
         if alternate and alternate[len(SITE):] not in header:

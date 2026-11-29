@@ -23,7 +23,7 @@ Every new page goes through this checklist.
 3. hreflang links for fr, en and x-default. x-default points to the French page.
 4. og and twitter tags, with the same title, description and image as the page.
 5. The preload links of the fonts 500 and 700, as on the other pages.
-6. The page in the header and footer nav, in both languages.
+6. The page in the header and footer nav, in both languages. The header holds the apps, the association and the language link, and the link to the source code is in the footer only, so that the header fits on two lines at 360px.
 7. An entry in sitemap.xml.
 8. A character scan, see Writing rules.
 

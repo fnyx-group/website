@@ -2,7 +2,7 @@
 
 ## What this is
 
-This is the source of fnyx-group.org, the website of fnyx-group. fnyx-group is a French non-profit association that makes free and open source apps, flust and fnoise.
+This is the source of fnyx-group.org, the website of fnyx-group. fnyx-group is a French non-profit association that makes free and open source apps, flust, fnoise and ftower.
 
 ## Structure
 

@@ -283,6 +283,159 @@ address {
   margin: -16px 0 32px;
 }
 
+/* Home, opening block */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 720px;
+  padding: 96px var(--gutter);
+  text-align: center;
+  background-image: url("/assets/champ.svg");
+  background-repeat: no-repeat;
+  background-size: 1440px 960px;
+  /*
+   * The clearing is centred 24px below the middle of the image. This puts the
+   * clearing in the middle of the block, whatever its height.
+   */
+  background-position: 50% calc(50% - 24px);
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    height: 960px;
+    padding: 48px var(--gutter) 0;
+    background-position: 50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    background-image: url("/assets/champ-fixe.svg");
+  }
+}
+
+.hero-text {
+  max-width: 920px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8.6vw, 124px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin: 0 0 36px;
+}
+
+.hero p {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* Home, one section per app, then the association */
+
+.section {
+  border-top: 1px solid var(--rule);
+}
+
+.section .wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-top: 96px;
+  padding-bottom: 112px;
+}
+
+@media (min-width: 900px) {
+  .section .wrap {
+    grid-template-columns: 320px 1fr;
+    gap: 48px;
+    padding-top: 128px;
+    padding-bottom: 144px;
+  }
+}
+
+.section .mark {
+  height: 96px;
+  margin: 0 0 24px;
+}
+
+@media (min-width: 900px) {
+  .section .mark {
+    height: 120px;
+    margin-top: 12px;
+  }
+}
+
+.section .status {
+  margin: 0;
+}
+
+.app-body {
+  max-width: 760px;
+}
+
+.app-body h2 {
+  font-size: clamp(64px, 14vw, 112px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin: 0 0 32px;
+}
+
+.app-body .lede {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 0 0 24px;
+}
+
+.app-body p {
+  color: var(--muted);
+}
+
+.app-body .lede,
+.app-body .action {
+  color: var(--text);
+}
+
+.app-body .action {
+  margin: 32px 0 0;
+  font-weight: 500;
+}
+
+.section > .wrap > h2 {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.ids {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.ids li + li {
+  margin-top: 4px;
+}
+
+.ids a {
+  color: var(--quiet);
+}
+
+.ids a:hover {
+  color: var(--text);
+}
+
 /* Footer */
 
 .site-footer {

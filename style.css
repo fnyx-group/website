@@ -299,7 +299,7 @@ address {
   text-align: center;
   background-image: url("/assets/champ.svg");
   background-repeat: no-repeat;
-  background-size: 1440px 960px;
+  background-size: 2560px 960px;
   /*
    * The clearing is centred 24px below the middle of the image. This puts the
    * clearing in the middle of the block, whatever its height.

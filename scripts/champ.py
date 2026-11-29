@@ -6,6 +6,12 @@ of the logo. Each 48px tile holds two arcs of radius 24 that join the middles
 of two adjacent sides, around two opposite corners. The orientation of each
 tile is drawn at random with a fixed seed, so the drawing is reproducible.
 
+The image is 2560px wide, so the lines do not stop on wide screens. The 30
+columns in the middle are drawn with the first seed, in the same order as when
+the image was 1440px wide, so the middle of the drawing has not changed. The 12
+columns on each side are drawn with another seed. The tiles cover 2592px and
+the image keeps the middle 2560px.
+
 The arcs are chained into continuous curves, so the points of light travel
 along the curves instead of blinking in place.
 
@@ -20,11 +26,16 @@ the same drawing without movement, used when reduced motion is requested.
 import random
 from pathlib import Path
 
-COLS = 30
+COLS = 54
+CORE_COLS = 30
+SIDE_COLS = (COLS - CORE_COLS) // 2
 ROWS = 20
 TILE = 48
 RADIUS = TILE // 2
+WIDTH = 2560
+CROP = (COLS * TILE - WIDTH) // 2
 SEED = 2026
+SIDE_SEED = SEED + 2
 
 BASE_COLOR = "#2A2925"
 LIGHT_COLOR = "#EAE7DD"
@@ -38,17 +49,19 @@ def is_empty(col, row):
     """The two rows under the header and the clearing where the text sits."""
     if row < 2:
         return True
-    return 5 <= col <= 24 and 6 <= row <= 14
+    return SIDE_COLS + 5 <= col <= SIDE_COLS + 24 and 6 <= row <= 14
 
 
 def arcs():
     """Return each arc as (start, corner, end), in pixels."""
-    rng = random.Random(SEED)
+    core = random.Random(SEED)
+    side = random.Random(SIDE_SEED)
     result = []
     for row in range(ROWS):
         for col in range(COLS):
             # Draw for every tile, so the empty ones do not shift the others.
-            flip = rng.random() < 0.5
+            in_core = SIDE_COLS <= col < SIDE_COLS + CORE_COLS
+            flip = (core if in_core else side).random() < 0.5
             if is_empty(col, row):
                 continue
             x, y = col * TILE, row * TILE
@@ -113,7 +126,7 @@ def path_data(points, corners):
 
 
 def svg(curves, moving):
-    width, height = COLS * TILE, ROWS * TILE
+    height = ROWS * TILE
     paths = "\n".join(f'<path d="{d}"/>' for d in curves)
     animation = (
         f'<animate attributeName="stroke-dashoffset" from="0" to="{DASH_END}" '
@@ -123,7 +136,7 @@ def svg(curves, moving):
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'viewBox="0 0 {width} {height}" width="{width}" height="{height}">\n'
+        f'viewBox="{CROP} 0 {WIDTH} {height}" width="{WIDTH}" height="{height}">\n'
         f'<defs>\n<g id="c" fill="none">\n{paths}\n</g>\n</defs>\n'
         f'<use href="#c" stroke="{BASE_COLOR}" stroke-width="{STROKE_WIDTH}"/>\n'
         f'<g stroke="{LIGHT_COLOR}" stroke-width="{STROKE_WIDTH}" stroke-linecap="round" '

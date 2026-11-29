@@ -334,8 +334,12 @@ address {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 720px;
-  padding: 96px var(--gutter);
+  /*
+   * On small screens the block is the clearing plus one row of tiles above and
+   * below it, so the first app shows without scrolling.
+   */
+  min-height: 528px;
+  padding: 48px var(--gutter);
   text-align: center;
   background-image: url("/assets/champ.svg");
   background-repeat: no-repeat;
@@ -391,7 +395,7 @@ address {
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
-  padding-top: 96px;
+  padding-top: 56px;
   padding-bottom: 112px;
 }
 

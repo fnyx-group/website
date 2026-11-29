@@ -6,7 +6,7 @@ This is the source of fnyx-group.org, the website of fnyx-group. fnyx-group is a
 
 ## Structure
 
-The site is static HTML with one style.css. There is no build step and no JavaScript.
+The site is static HTML with one style.css. There is no build step and no JavaScript. The JSON-LD block of the home pages is data, see Structured data.
 
 - French pages are at the root, for example /flust/ and /mentions-legales/.
 - English pages are under /en/, for example /en/flust/ and /en/legal/.
@@ -29,13 +29,17 @@ Every new page goes through this checklist.
 
 ## Checks
 
-scripts/check.py checks most of the list above, and more. It checks the title, description, canonical, hreflang, og and twitter tags of each page, the sitemap, the header and footer links in both languages, the redirect pages, the internal links and anchors, the forbidden characters, and that every character shown on a page exists in the fonts. It prints nothing but one summary line when the site is clean.
+scripts/check.py checks most of the list above, and more. It checks the title, description, canonical, hreflang, og and twitter tags of each page, the sitemap, the header and footer links in both languages, the redirect pages, the internal links and anchors, the forbidden characters, the schema.org block of the home pages, and that every character shown on a page exists in the fonts. It prints nothing but one summary line when the site is clean.
 
 ```
 python3 scripts/check.py
 ```
 
 It reads the fonts with fontTools when it is installed, for example with `pip install fonttools brotli`, and with fc-query from fontconfig otherwise. A GitHub Action runs it on every push and pull request, see .github/workflows/check.yml.
+
+## Structured data
+
+The two home pages carry a schema.org block of type NGO, in a script tag of type application/ld+json. It describes the association with its name, legal name, logo, address, email, RNA and SIREN numbers. The block is data, not JavaScript. Browsers never run it, and the Content-Security-Policy, which allows no script, does not block it. Search engines read it from the HTML. The block is the same in both languages, and the check script compares it with the legal notice, so the address and the numbers must change in both places at once.
 
 ## Running locally
 

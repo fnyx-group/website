@@ -7,14 +7,16 @@ exits with status 1, or prints one summary line and exits with status 0.
     python3 scripts/check.py
 
 It checks the head of every page (title, description, canonical, hreflang, og
-and twitter tags, font preloads), the sitemap, the navigation in both languages, the redirect
-pages, the internal links, the forbidden characters, and that every character
-shown on a page exists in the self-hosted fonts.
+and twitter tags, font preloads), the sitemap, the navigation in both
+languages, the redirect pages, the internal links, the forbidden characters,
+the schema.org block of the home pages against the legal notice, and that
+every character shown on a page exists in the self-hosted fonts.
 
 The font check reads the fonts with fontTools when it is installed, and falls
 back on fc-query from fontconfig otherwise.
 """
 
+import json
 import re
 import shutil
 import subprocess
@@ -365,6 +367,62 @@ def font_charsets():
     return charsets
 
 
+def check_json_ld(pages):
+    """The schema.org block of the home pages, against the legal notice."""
+    blocks = {}
+    for url, page in pages.items():
+        if url in ("/", "/en/"):
+            if len(page.json_ld) != 1:
+                error(page.path, f"{len(page.json_ld)} JSON-LD blocks, expected 1")
+                continue
+            try:
+                blocks[url] = json.loads(page.json_ld[0])
+            except json.JSONDecodeError as exc:
+                error(page.path, f"JSON-LD does not parse, {exc}")
+        elif page.json_ld:
+            error(page.path, "JSON-LD outside the home pages")
+    if len(blocks) != 2:
+        return
+    data = blocks["/"]
+    if blocks["/en/"] != data:
+        error("en/index.html", "JSON-LD differs from the one of index.html")
+    expected = {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "@id": SITE + "/#organization",
+        "name": "fnyx-group",
+        "legalName": "FNYX-GROUP",
+        "url": SITE + "/",
+    }
+    for key, value in expected.items():
+        if data.get(key) != value:
+            error("index.html", f"JSON-LD {key} is {data.get(key)!r}, expected {value!r}")
+    logo = data.get("logo", "")
+    if not logo.startswith(SITE + "/") or not target_of(logo[len(SITE):]):
+        error("index.html", f"JSON-LD logo {logo} is not a file of the site")
+    legal = " ".join(" ".join(pages["/mentions-legales/"].text).split())
+    address = data.get("address", {})
+    line = f"{address.get('streetAddress')}, {address.get('postalCode')} {address.get('addressLocality')}"
+    if address.get("@type") != "PostalAddress" or address.get("addressCountry") != "FR" or line not in legal:
+        error("index.html", f"JSON-LD address {line!r} is not the one of the legal notice")
+    if data.get("email") not in legal:
+        error("index.html", f"JSON-LD email {data.get('email')} is not in the legal notice")
+    identifiers = data.get("identifier", [])
+    ids = {item.get("propertyID"): item.get("value") for item in identifiers}
+    if set(ids) != {"RNA", "SIREN"} or any(item.get("@type") != "PropertyValue" for item in identifiers):
+        error("index.html", "JSON-LD identifier needs exactly RNA and SIREN as PropertyValue")
+    rna, siren = ids.get("RNA", ""), ids.get("SIREN", "")
+    if f"RNA {rna}" not in legal:
+        error("index.html", f"JSON-LD RNA {rna} is not in the legal notice")
+    spaced = " ".join(siren[i:i + 3] for i in range(0, len(siren), 3))
+    if not re.fullmatch(r"\d{9}", siren) or f"SIREN {spaced}" not in legal:
+        error("index.html", f"JSON-LD SIREN {siren} is not in the legal notice")
+    if data.get("iso6523Code") != f"0002:{siren}":
+        error("index.html", f"JSON-LD iso6523Code is {data.get('iso6523Code')!r}, expected '0002:{siren}'")
+    if data.get("sameAs") != ["https://github.com/fnyx-group"]:
+        error("index.html", f"JSON-LD sameAs is {data.get('sameAs')!r}")
+
+
 def check_glyphs(pages):
     charsets = font_charsets()
     if not FONTS:
@@ -400,6 +458,7 @@ def main():
     check_sitemap(content)
     check_navigation(content, pages)
     check_links(pages)
+    check_json_ld(pages)
     check_glyphs(pages)
     if errors:
         print("\n".join(errors))

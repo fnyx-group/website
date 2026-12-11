@@ -2,7 +2,7 @@
 
 ## What this is
 
-This is the source of fnyx-group.org, the website of fnyx-group. fnyx-group is a French non-profit association that makes free and open source apps, flust, fnoise and ftower.
+This is the source of fnyx-group.org, the website of fnyx-group. fnyx-group is a French non-profit association that makes free and open source software. Its projects are flust, an app, and fcorn, an open blocklist at the research stage.
 
 ## Structure
 
@@ -10,7 +10,7 @@ The site is static HTML with one style.css. There is no build step and no JavaSc
 
 - French pages are at the root, for example /flust/ and /mentions-legales/.
 - English pages are under /en/, for example /en/flust/ and /en/legal/.
-- Old URLs such as /fr/, /fr/flust/, /fr/fnoise/, /legal/ and /privacy/ are small redirect pages that point to the current ones.
+- Old URLs such as /fr/, /fr/flust/, /legal/ and /privacy/ are small redirect pages that point to the current ones.
 - Images and logos are in /assets/.
 - The font, Host Grotesk, is self-hosted in /assets/fonts/ with its license. The site loads nothing from other domains.
 

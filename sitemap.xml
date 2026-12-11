@@ -25,28 +25,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/flust/"/>
   </url>
   <url>
-    <loc>https://fnyx-group.org/fnoise/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/fnoise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/fnoise/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/fnoise/"/>
+    <loc>https://fnyx-group.org/fcorn/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/fcorn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/fcorn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/fcorn/"/>
   </url>
   <url>
-    <loc>https://fnyx-group.org/en/fnoise/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/fnoise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/fnoise/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/fnoise/"/>
-  </url>
-  <url>
-    <loc>https://fnyx-group.org/ftower/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/ftower/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/ftower/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/ftower/"/>
-  </url>
-  <url>
-    <loc>https://fnyx-group.org/en/ftower/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/ftower/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/ftower/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/ftower/"/>
+    <loc>https://fnyx-group.org/en/fcorn/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fnyx-group.org/fcorn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fnyx-group.org/en/fcorn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fnyx-group.org/fcorn/"/>
   </url>
   <url>
     <loc>https://fnyx-group.org/confidentialite/</loc>

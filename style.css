@@ -157,9 +157,7 @@
   --quiet: #9c998f;
   --rule: #2a2925;
   /* App colors, used for each app's f and for nothing else. */
-  --fnoise: #4cd98a;
   --flust: #7b6bff;
-  --ftower: #f2c744;
   --page: 1200px;
   --measure: 680px;
   --gutter: 20px;
@@ -420,16 +418,8 @@ address {
   width: auto;
 }
 
-.mark-fnoise {
-  fill: var(--fnoise);
-}
-
 .mark-flust {
   fill: var(--flust);
-}
-
-.mark-ftower {
-  fill: var(--ftower);
 }
 
 .page .mark {

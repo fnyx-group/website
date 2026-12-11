@@ -156,8 +156,9 @@
   --muted: #b9b6ac;
   --quiet: #9c998f;
   --rule: #2a2925;
-  /* App colors, used for each app's f and for nothing else. */
+  /* Project colors, used for the f of each project and for nothing else. */
   --flust: #7b6bff;
+  --fcorn: #ff5a52;
   --page: 1200px;
   --measure: 680px;
   --gutter: 20px;
@@ -420,6 +421,10 @@ address {
 
 .mark-flust {
   fill: var(--flust);
+}
+
+.mark-fcorn {
+  fill: var(--fcorn);
 }
 
 .page .mark {

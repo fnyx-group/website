@@ -61,20 +61,43 @@
   <p>Le responsable du traitement est fnyx-group, association loi 1901 dont le siège est situé au 173 rue de Courcelles, 75017 Paris. Pour toute question, écris à <a href="mailto:contact@fnyx-group.org">contact@fnyx-group.org</a>.</p>
 
   <h2>L'application flust</h2>
-  <p>flust ne collecte aucune donnée. Ce que tu saisis (journal, progression, réglages) reste sur ton téléphone, chiffré. Il n'y a aucun compte. L'application n'a ni mesure d'audience, ni publicité, ni code tiers qui transmet des données.</p>
-  <p>Comme rien de cela ne quitte ton téléphone, nous ne pouvons ni voir, ni récupérer, ni supprimer tes données.</p>
+  <p>fnyx-group ne reçoit aucune donnée de l'application. Il n'y a aucun compte, et flust n'a ni mesure d'audience, ni publicité, ni code tiers qui transmet des données. Une seule chose sort du téléphone sans que tu l'envoies toi-même. Sur Android, si tu actives le filtre, les noms des sites qu'il ne bloque pas partent vers un service DNS, comme expliqué plus bas.</p>
+  <p>Ce que tu saisis (journal, bilans, écarts, raisons, plans, réglages) est gardé sur ton téléphone, chiffré. flust y enregistre aussi l'heure et l'issue de chaque passage sur l'écran d'urgence, pour tes statistiques.</p>
+  <p>Nous ne pouvons ni voir, ni récupérer, ni supprimer ces données. Tu peux les effacer toi-même dans les réglages de flust, ou en désinstallant l'application. Sur Android, tout effacer laisse le filtre et ses réglages en place, pour que ce ne soit pas un moyen de le contourner.</p>
+  <p>Sur iPhone, la base et le journal technique de flust, chiffrés, font partie des sauvegardes du téléphone, sur iCloud ou sur un ordinateur. Leurs clés n'y sont pas, elles restent sur ton téléphone, et la sauvegarde seule ne permet pas de les lire. Une ancienne sauvegarde du téléphone garde ces fichiers chiffrés même si tu effaces tout dans flust. Après une désinstallation, la clé peut rester dans le trousseau de l'iPhone, sans les données qu'elle ouvrait. Sur Android, flust est exclu des sauvegardes du téléphone.</p>
+
+  <h2>La personne de confiance</h2>
+  <p>Si tu le veux, tu peux enregistrer dans flust le prénom et le numéro d'une personne de confiance, et un message pour elle. C'est toi qui les écris, flust ne lit pas tes contacts. Ils restent sur ton téléphone, chiffrés, et dans la sauvegarde chiffrée si tu en fais une, jusqu'à ce que tu retires la personne, que tu effaces tout ou que tu désinstalles flust.</p>
+  <p>flust n'envoie rien à cette personne. Quand tu choisis de l'appeler ou de lui écrire, ton application de téléphone ou de messages reçoit le numéro, et le texte pour un message. C'est toi qui l'envoies, comme un message ordinaire, en dehors de flust.</p>
+
+  <h2>Les fichiers que tu crées</h2>
+  <p>Deux fichiers peuvent sortir de flust, seulement si tu le demandes, et vers l'endroit que tu choisis.</p>
+  <ul>
+    <li>La sauvegarde est chiffrée avec ta phrase de passe. Sans elle, personne ne peut l'ouvrir, nous non plus.</li>
+    <li>L'export n'est pas chiffré. Toute personne qui ouvre le fichier peut le lire.</li>
+  </ul>
+  <p>Si cet endroit se synchronise avec un service en ligne, ce service reçoit une copie du fichier. Effacer tes données dans flust ne supprime pas ces fichiers.</p>
+
+  <h2>Le rapport d'erreurs</h2>
+  <p>Quand quelque chose ne marche pas, flust garde sur ton téléphone un journal technique chiffré, avec l'heure, l'écran, le type d'erreur, l'endroit du code et les versions de flust et du système, jamais ce que tu as écrit. Il ne part que si tu le partages toi-même, après avoir vu le texte exact.</p>
+
+  <h2>Les rappels et les numéros d'aide</h2>
+  <p>Les rappels sont créés par ton téléphone, sans passer par un serveur. Leur heure et leur texte, qui reste neutre, sont confiés au système du téléphone et ne sont pas chiffrés par flust. Les numéros d'aide sont inclus dans l'application. Quand tu en touches un, c'est ton application de téléphone ou de messages qui prend la suite.</p>
 
   <h2>Le filtre sur Android</h2>
-  <p>flust proposera sur Android un filtre qui bloque les sites pornographiques, y compris ceux qui utilisent l'IA. Il n'est pas encore sorti. Il ne s'activera que si tu l'acceptes, et tu pourras le désactiver dans l'application.</p>
-  <p>Le filtre créera sur ton téléphone un VPN local. Il ne transportera que les requêtes DNS et le trafic envoyé directement aux grands résolveurs DNS publics. Ce trafic vers les résolveurs publics sera bloqué, pour empêcher de contourner le filtre. Le reste de ton trafic ne passera pas par flust.</p>
-  <p>Chaque requête DNS sera comparée sur ton téléphone aux listes de blocage, qui seront incluses dans l'application et jamais téléchargées. Les sites bloqués ne seront pas résolus. Les autres requêtes seront envoyées chiffrées (DNS over TLS) à un résolveur public, qui recevra le nom du site demandé et l'adresse IP de ton téléphone. flust n'enregistrera aucune requête, ni bloquée ni autorisée.</p>
-  <p>Les résolveurs seront utilisés dans cet ordre. Si l'un d'eux ne répond pas ou refuse la requête, le suivant prendra le relais.</p>
+  <p>flust propose un filtre qui bloque les sites pornographiques, y compris ceux qui utilisent l'IA. Il ne s'active que si tu l'acceptes. Tu peux le désactiver dans l'application, après 20 minutes d'attente.</p>
+  <p>Le filtre crée sur ton téléphone un VPN local. Il ne transporte que les requêtes DNS, c'est-à-dire les noms des sites demandés, et le trafic envoyé directement aux grands résolveurs DNS publics. Ce trafic vers les résolveurs publics est bloqué, pour rendre le filtre plus difficile à contourner. Le reste de ton trafic ne passe pas par flust.</p>
+  <p>Chaque requête DNS est comparée sur ton téléphone aux listes de blocage, qui sont incluses dans l'application et jamais téléchargées. Les sites bloqués ne sont pas résolus. Les autres requêtes sont envoyées chiffrées (DNS over TLS, ou DNS over HTTPS quand le réseau bloque le premier) à un résolveur public, qui reçoit le nom du site demandé et l'adresse IP de ton téléphone. flust n'enregistre aucune requête, ni bloquée ni autorisée.</p>
+  <p>Les résolveurs sont utilisés dans cet ordre. Si l'un d'eux ne répond pas ou refuse la requête, le suivant prend le relais.</p>
   <ul>
-    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/" hreflang="en">Quad9</a>, une fondation basée en Suisse, qui n'enregistre pas les adresses IP. Depuis le 24 novembre 2026, Quad9 ne sert plus les utilisateurs situés en France. Pour eux, le filtre passera automatiquement au résolveur suivant.</li>
+    <li><a href="https://quad9.net/news/blog/how-quad9-handles-your-data-2025/" hreflang="en">Quad9</a>, une fondation basée en Suisse, qui n'enregistre pas les adresses IP. Il partage des données sur les sites malveillants qu'il bloque, sans adresse IP. Depuis le 24 novembre 2026, Quad9 ne sert plus les utilisateurs situés en France. Pour eux, le filtre passe automatiquement au résolveur suivant.</li>
     <li><a href="https://dns.sb/privacy/" hreflang="en">DNS.SB</a>, exploité par xTom GmbH en Allemagne, qui dit n'enregistrer aucune requête et ne transmettre aucune partie de l'adresse IP de ton téléphone aux autres serveurs DNS. Il ne bloque pas les logiciels malveillants.</li>
-    <li><a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" hreflang="en">Cloudflare</a>, aux États-Unis, qui ne garde dans ses journaux qu'une partie de l'adresse IP et les supprime sous 25 heures. Il conserve aussi des statistiques globales sans limite de durée et l'adresse complète sur un très petit échantillon du trafic.</li>
+    <li><a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" hreflang="en">Cloudflare</a>, aux États-Unis, qui ne garde dans ses journaux qu'une partie de l'adresse IP et les supprime sous 25 heures. Il conserve aussi des statistiques globales sans limite de durée et l'adresse complète sur un très petit échantillon du trafic. L'APNIC, un organisme qui gère et étudie Internet, a accès à une partie de ses données, anonymisées et sans ton adresse IP.</li>
   </ul>
-  <p>Ces services traiteront les requêtes sous leur propre responsabilité, et le détail figure dans leur politique de confidentialité. Nous n'aurons pas accès à leurs données. Pour vérifier que chaque résolveur fonctionne, le filtre enverra aussi des requêtes techniques sur les serveurs racines du DNS, qui ne disent rien de ta navigation.</p>
+  <p>Ces services traitent les requêtes sous leur propre responsabilité, et le détail figure dans leur politique de confidentialité. Nous n'avons pas accès à leurs données. Pour vérifier que chaque résolveur fonctionne, le filtre envoie aussi des requêtes techniques sur les serveurs racines du DNS, qui ne disent rien de ta navigation.</p>
+
+  <h2>Le filtre sur iPhone</h2>
+  <p>Sur iPhone, le filtre et le blocage des applications utilisent Temps d'écran, d'Apple. flust te demande l'accès à Temps d'écran quand tu les actives, et tu peux le retirer dans les réglages du téléphone. Il n'y a pas de VPN, et flust n'envoie rien. flust ne voit ni les sites que tu ouvres, ni les applications que tu as choisi de bloquer. Ce choix est gardé par le système d'Apple, pas par flust, et c'est lui qui bloque, selon ses propres conditions. Tout effacer dans flust retire aussi le filtre et ces blocages.</p>
 
   <h2>Ce site</h2>
   <p>fnyx-group.org ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne charge rien depuis d'autres serveurs. Il est hébergé par GitHub Pages. Lors de ta visite, GitHub peut enregistrer des données techniques comme ton adresse IP pour faire fonctionner et protéger le service (voir la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">déclaration générale de confidentialité de GitHub</a>). Nous n'avons pas accès à ces données.</p>
@@ -83,11 +106,11 @@
   <p>Les e-mails envoyés à <a href="mailto:contact@fnyx-group.org">contact@fnyx-group.org</a> et à <a href="mailto:security@fnyx-group.org">security@fnyx-group.org</a> sont reçus par la messagerie de Proton AG, en Suisse (voir la <a href="https://proton.me/legal/privacy" hreflang="en">politique de confidentialité de Proton</a>). Nous les utilisons seulement pour te répondre et assurer le suivi, ce qui relève de notre intérêt légitime à répondre aux personnes qui nous écrivent. Ils sont supprimés une fois l'échange terminé, et au plus tard un an après le dernier message.</p>
 
   <h2>Hors de l'Union européenne</h2>
-  <p>GitHub est situé aux États-Unis. Les transferts vers GitHub sont encadrés par les garanties prévues par le RGPD, décrites dans la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">déclaration générale de confidentialité de GitHub</a>. Quand le filtre sera disponible sur Android, si tu l'utilises, tes requêtes DNS pourront aussi être traitées par Quad9 en Suisse et par Cloudflare aux États-Unis, selon leurs propres garanties. DNS.SB a des serveurs dans plusieurs pays du monde, et chaque requête sera traitée par le serveur le plus proche, qui peut se trouver hors de l'Union européenne. DNS.SB indique qu'il n'enregistre pas les requêtes, et qu'aucune donnée personnelle n'est donc transférée ni conservée à l'international. Proton est situé en Suisse, un pays reconnu par la Commission européenne comme offrant un niveau de protection adéquat.</p>
+  <p>GitHub est situé aux États-Unis. Les transferts vers GitHub sont encadrés par les garanties prévues par le RGPD, décrites dans la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">déclaration générale de confidentialité de GitHub</a>. Si tu utilises le filtre sur Android, tes requêtes DNS peuvent aussi être traitées par Quad9 en Suisse et par Cloudflare aux États-Unis, selon leurs propres garanties. DNS.SB a des serveurs dans plusieurs pays du monde, et chaque requête est traitée par le serveur le plus proche, qui peut se trouver hors de l'Union européenne. DNS.SB indique qu'il n'enregistre pas les requêtes, et qu'aucune donnée personnelle n'est donc transférée ni conservée à l'international. Proton est situé en Suisse, un pays reconnu par la Commission européenne comme offrant un niveau de protection adéquat.</p>
 
   <h2>Tes droits</h2>
   <p>Tu peux demander l'accès à tes données, leur rectification ou leur effacement, t'opposer à leur traitement ou en demander la limitation en écrivant à <a href="mailto:contact@fnyx-group.org">contact@fnyx-group.org</a>. Comme l'application ne nous transmet rien, ces droits concernent surtout les e-mails que tu nous as envoyés. Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr">CNIL</a>.</p>
-  <p>Mise à jour le 29 novembre 2026.</p>
+  <p>Mise à jour le 1er janvier 2027.</p>
 </main>
 
 <footer class="site-footer">
